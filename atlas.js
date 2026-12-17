@@ -583,6 +583,7 @@ function render() {
       "more",
     );
   }
+  if(!tab&&!view&&!search)html+=btn("print","@Download Print wall map @ChevronRight","more");
   $("#content").innerHTML = html;
   $("#progress").innerHTML =
     btn(
@@ -928,6 +929,7 @@ document.addEventListener("click", (e) => {
       let best = visible.reduce((a, b) => (dist(a) < dist(b) ? a : b));
       return focus(best.x, best.y, Math.max(0.35, scale));
     }
+    case "print": window.location.assign("print.html"); break;
     case "default":
       exitQuick();
       view = "";
